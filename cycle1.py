@@ -36,9 +36,7 @@ def has_cycle1(graph: nx.DiGraph)->bool:
     graph does contain a cycle with product 10**(-12).  The reason is that networkx implements
     Bellman-Ford as an SPFA variant that skips a node whenever one of its predecessors is
     already in the queue - and the skipped node is then dropped and never re-inserted, so real
-    negative cycles can be missed.  Measured against nx.floyd_warshall_numpy as an exact oracle,
-    nx.negative_edge_cycle gave a wrong answer on 2 out of 600 random graphs, while the
-    Bellman-Ford below gave 0 wrong answers out of 600.
+    negative cycles can be missed.
 
     >>> has_cycle1(WeightedDiGraph())    # empty graph
     False
